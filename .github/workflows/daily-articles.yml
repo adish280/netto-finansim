@@ -1,0 +1,57 @@
+name: כתבות יומיות
+
+on:
+  schedule:
+    - cron: "0 4 * * *"   # 06:00 בשעון ישראל בחורף (07:00 בקיץ)
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "לדרוס כתבות של היום"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-articles
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: סריקת שוק וכתיבת כתבות
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NETTO_MODEL: ${{ vars.NETTO_MODEL }}
+          NETTO_SEARCH_TOOL: ${{ vars.NETTO_SEARCH_TOOL }}
+        run: python scripts/generate_daily.py ${{ inputs.force && '--force' || '' }}
+
+      - name: פרסום
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH_MODE: ${{ vars.PUBLISH_MODE }}   # ריק = פרסום ישיר. "pr" = פתיחת Pull Request לאישור ידני
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          if [ -z "$(git status --porcelain data)" ]; then echo "אין שינויים לפרסום"; exit 0; fi
+          git config user.name "netto-bot"
+          git config user.email "netto-bot@users.noreply.github.com"
+          DAY=$(TZ=Asia/Jerusalem date +%F)
+          if [ "$PUBLISH_MODE" = "pr" ]; then
+            git checkout -b "daily-$DAY"
+            git add data && git commit -m "כתבות יומיות $DAY"
+            git push -u origin "daily-$DAY" --force
+            gh pr create --base "$BASE" --head "daily-$DAY" --title "כתבות יומיות $DAY" --body "כתבות שנוצרו אוטומטית. מיזוג = פרסום באתר." || true
+          else
+            git add data && git commit -m "כתבות יומיות $DAY"
+            git push
+          fi
