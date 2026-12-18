@@ -402,3 +402,4 @@ html.a11y-still .guide-art svg .arm { transform: none; }
 .en-name { display: block; font-family: "Assistant", sans-serif; font-size: .9rem; font-weight: 600; color: var(--ink-soft); text-align: start; }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0 0; padding: 0; }
 .chips li { border: 1px solid var(--line); border-radius: 999px; padding: .25rem .7rem; font-size: .9rem; background: var(--bg); }
+img.avatar { width: 7.5rem; height: 7.5rem; object-fit: cover; background: var(--accent-soft); }
