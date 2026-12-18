@@ -1,6 +1,24 @@
 /* פתיחה תמיד מראש הדף, אלא אם הקישור מכוון במפורש למקום */
 try { history.scrollRestoration = "manual"; } catch (e) {}
 if (!location.hash || location.hash === "#") { window.scrollTo(0, 0); window.addEventListener("load", () => { if (!location.hash) window.scrollTo(0, 0); }); }
+/* ניווט בתוך הדף: גלילה חלקה בלי להשאיר עוגן בכתובת, כדי שפתיחה חוזרת לא תקפוץ לאמצע */
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+  const id = a.getAttribute("href").slice(1);
+  if (!id || id.startsWith("/")) return;
+  const t = document.getElementById(id); if (!t) return;
+  e.preventDefault();
+  t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1");
+  t.focus({ preventScroll: true });
+});
+/* הגעה מדף אחר עם עוגן (index.html#guidance): מיישרים את הגלילה אחרי שהתוכן נטען, כדי שלא תיעצר באמצע */
+(function () {
+  const h = location.hash; if (!h || h.startsWith("#/")) return;
+  const go = () => { const t = document.getElementById(decodeURIComponent(h.slice(1))); if (t) t.scrollIntoView({ behavior: "instant", block: "start" }); };
+  window.addEventListener("load", () => { go(); setTimeout(go, 400); setTimeout(go, 1200); });
+})();
 /* נטו פיננסים – מגזין, קורא כתבות, טופס, שותפות, ניווט */
 (function () {
   const CFG = window.NETTO || {};

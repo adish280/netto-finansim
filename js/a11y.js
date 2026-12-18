@@ -1,3 +1,13 @@
+/* פתיחת דף: בלי קישור פנימי מהאתר, תמיד מתחילים מראש הדף ומנקים עוגן ישן (#account וכד') מהכתובת */
+(function () {
+  try { history.scrollRestoration = "manual"; } catch (e) {}
+  var h = location.hash;
+  if (!h || h === "#" || /^#\/a\//.test(h)) return;
+  var internal = false;
+  try { internal = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+  var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  if (!(internal && (!nav || nav.type === "navigate"))) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+})();
 /* תפריט נגישות: גודל טקסט, ניגודיות, עיוורון צבעים, הדגשות, ביטול תנועה, גופן קריא.
    ההגדרות נשמרות בדפדפן (localStorage, אם זמין). נטען ב-<head> כדי למנוע הבהוב. */
 (function () {
