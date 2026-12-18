@@ -382,3 +382,19 @@ html.a11y-dark .bk-more summary { color: #fff; } html.a11y-dark .broker { border
 @media (prefers-reduced-motion: reduce) { .guide-art svg .arm { transform: none; } }
 html.a11y-still .guide-art svg .arm { transform: none; }
 .guide-art.in svg .bodybob { transform-box: view-box; }
+
+/* ---------- מי אנחנו ---------- */
+.about-hero { padding-block: clamp(2rem, 6vw, 4.5rem) 1rem; }
+.about-hero h1 { max-width: 22ch; }
+.doc-narrow { max-width: 44rem; }
+.about-why { padding-block: 1.5rem 2.5rem; }
+.about-why p { font-size: 1.1rem; }
+.about-team { padding-block: 2.5rem 4rem; background: var(--bg-soft); }
+.team { display: grid; gap: 1.2rem; margin-top: 1.4rem; }
+@media (min-width: 40rem) { .team { grid-template-columns: 1fr 1fr; max-width: 44rem; } }
+.member { border-top: 2px solid var(--ink); padding-top: 1.2rem; }
+.member h3 { margin: .9rem 0 .3rem; font-size: 1.4rem; }
+.member p { margin: 0; color: var(--ink-soft); }
+.avatar { width: 5.2rem; height: 5.2rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-family: "Frank Ruhl Libre", serif; font-weight: 700; font-size: 1.7rem; letter-spacing: .02em; }
+.about-cta { margin-top: 2.2rem; }
+@media (max-width: 39.99rem) { .about-cta .btn { flex: 1 1 100%; justify-content: center; } }
