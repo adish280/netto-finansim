@@ -416,3 +416,23 @@ img.avatar { width: 7.5rem; height: 7.5rem; object-fit: cover; background: var(-
 .about-why { padding-block: 1.5rem 3rem; }
 .about-why h2 { font-size: clamp(1.5rem, 5vw, 2rem); margin-top: 0; }
 .about-why .disclosure { margin-top: 1.6rem; }
+
+/* ---------- מי אנחנו: גרסה סופית ---------- */
+.about-intro { padding-block: clamp(2rem, 6vw, 4rem) 2.2rem; text-align: center; }
+.about-intro h1 { font-size: clamp(2rem, 7vw, 3.2rem); margin-bottom: 1rem; }
+.about-intro .lead { margin-inline: auto; max-width: 36rem; }
+.about-intro p { max-width: 36rem; margin-inline: auto; }
+.pillars { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1.4rem 0 0; padding: 0; }
+.pillars li { border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; padding: .35rem .9rem; font-weight: 700; font-size: .95rem; }
+.about-team { padding-block: 2.5rem 3.5rem; }
+.about-team h2 { font-size: 1.5rem; text-align: center; margin: 0 0 1.6rem; }
+.about-team .member { display: flex; align-items: center; justify-content: space-between; gap: 1.1rem; max-width: 40rem; margin: 0 auto; padding-block: 1.4rem; border-top: 1px solid var(--line); }
+.about-team .member:first-of-type { border-top: 0; }
+.about-team .member-text { flex: 1 1 auto; min-width: 0; }
+.about-team .member h3 { margin: 0 0 .2rem; font-size: 1.35rem; }
+.about-team .role { font-weight: 700; color: var(--accent); margin: 0 0 .5rem; }
+.about-team .member p { margin: 0 0 .4rem; }
+.about-team img.avatar { flex: 0 0 auto; width: 7.2rem; height: 7.2rem; max-width: none; }
+@media (min-width: 40rem) { .about-team img.avatar { width: 10.5rem; height: 10.5rem; } .about-team .member { gap: 2rem; } }
+.about-team .disclosure { max-width: 40rem; margin-inline: auto; }
+.about-team .about-cta { max-width: 40rem; margin-inline: auto; }
