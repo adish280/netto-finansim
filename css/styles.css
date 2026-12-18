@@ -436,3 +436,11 @@ img.avatar { width: 7.5rem; height: 7.5rem; object-fit: cover; background: var(-
 @media (min-width: 40rem) { .about-team img.avatar { width: 10.5rem; height: 10.5rem; } .about-team .member { gap: 2rem; } }
 .about-team .disclosure { max-width: 40rem; margin-inline: auto; }
 .about-team .about-cta { max-width: 40rem; margin-inline: auto; }
+
+/* ---------- כפתור נגישות צף וכפתור תפריט ---------- */
+#menu-btn { padding: 0; width: 2.9rem; height: 2.9rem; }
+.a11y-fab { position: fixed; left: .8rem; bottom: calc(var(--bar-h) + env(safe-area-inset-bottom) + .8rem); z-index: 50; width: 3.4rem; height: 3.4rem; border-radius: 50%; display: grid; place-items: center; background: #0b4f9c; color: #fff; border: 3px solid #fff; box-shadow: 0 0 0 2px #0b4f9c, 0 4px 12px rgba(0,0,0,.3); cursor: pointer; padding: 0; }
+.a11y-fab:hover { background: #083a73; }
+.a11y-fab:focus-visible { outline: 4px solid #ffbf00; outline-offset: 3px; }
+html.a11y-dark .a11y-fab { background: #ffe14d; color: #000; border-color: #000; box-shadow: 0 0 0 2px #ffe14d; }
+.a11y-note a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .3rem; }
