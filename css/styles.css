@@ -444,3 +444,8 @@ img.avatar { width: 7.5rem; height: 7.5rem; object-fit: cover; background: var(-
 .a11y-fab:focus-visible { outline: 4px solid #ffbf00; outline-offset: 3px; }
 html.a11y-dark .a11y-fab { background: #ffe14d; color: #000; border-color: #000; box-shadow: 0 0 0 2px #ffe14d; }
 .a11y-note a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .3rem; }
+
+.wa-fab { position: fixed; right: .8rem; bottom: calc(var(--bar-h) + env(safe-area-inset-bottom) + .8rem); z-index: 50; width: 3.4rem; height: 3.4rem; border-radius: 50%; display: grid; place-items: center; background: #0a6b4f; color: #fff; border: 3px solid #fff; box-shadow: 0 0 0 2px #0a6b4f, 0 4px 12px rgba(0,0,0,.3); }
+.wa-fab:hover { background: #07513c; }
+.wa-fab:focus-visible { outline: 4px solid #ffbf00; outline-offset: 3px; }
+html.a11y-dark .wa-fab { background: #ffe14d; color: #000; border-color: #000; box-shadow: 0 0 0 2px #ffe14d; }
