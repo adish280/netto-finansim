@@ -23,6 +23,7 @@ if (!location.hash || location.hash === "#") { window.scrollTo(0, 0); window.add
   /* ---------- Hero ---------- */
   const heroArt = $("#hero-art");
   if (heroArt && window.NettoArt) { heroArt.innerHTML = NettoArt.hero(); }
+  const gArt = $("#guide-art"); if (gArt && window.NettoArt) gArt.innerHTML = NettoArt.person();
   if (window.NettoArt) NettoArt.observe(document);
 
   /* ---------- מגזין ---------- */

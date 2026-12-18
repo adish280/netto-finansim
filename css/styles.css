@@ -363,3 +363,20 @@ html.a11y-dark .bk-more summary { color: #fff; } html.a11y-dark .broker { border
 
 .bk-disc { font-size: .9rem; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: .8rem; }
 .bk-aff { margin: .5rem 0 0; font-size: .85rem; color: var(--ink-soft); }
+
+/* ---------- איור שיחת הכוונה ---------- */
+.guide-art { max-width: 12rem; margin: 1.2rem 0 0; }
+@media (min-width: 62rem) { .guide-art { max-width: 15rem; } }
+.guide-art svg .arm { transform-box: view-box; transform-origin: 146px 150px; transform: rotate(70deg); }
+.guide-art.in svg .arm { animation: lift 1.3s cubic-bezier(.3, 1.3, .5, 1) .2s forwards; }
+.guide-art svg .phone { transform-box: view-box; transform-origin: 186px 116px; }
+.guide-art.in svg .phone { animation: ring 3.2s ease-in-out 1.6s infinite; }
+.guide-art svg .bodybob { animation: bob 5s ease-in-out infinite; }
+.guide-art svg .wave { opacity: 0; stroke: var(--c2); stroke-width: 3; }
+.guide-art.in svg .wave { animation: wave 3.2s ease-out calc(1.6s + var(--w) * .25s) infinite; }
+@keyframes lift { to { transform: rotate(0); } }
+@keyframes ring { 0%, 30%, 100% { transform: rotate(0); } 8% { transform: rotate(-7deg); } 14% { transform: rotate(6deg); } 20% { transform: rotate(-5deg); } 26% { transform: rotate(3deg); } }
+@keyframes wave { 0% { opacity: 0; } 8% { opacity: 1; } 30%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .guide-art svg .arm { transform: none; } }
+html.a11y-still .guide-art svg .arm { transform: none; }
+.guide-art.in svg .bodybob { transform-box: view-box; }

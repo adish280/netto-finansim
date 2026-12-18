@@ -60,7 +60,33 @@
       `</svg>`;
   }
 
-  window.NettoArt = { get: (k) => (ART[k] || ART.candles)(), hero, keys: Object.keys(ART) };
+  // איור שיחת הכוונה: אדם מרים טלפון
+  function person() {
+    return `<svg viewBox="0 0 262 270" role="img" aria-label="איור: אדם מרים טלפון נייד, ועל המסך מופיעה הודעה עם סימון וי">` +
+      `<ellipse class="f3" cx="110" cy="262" rx="70" ry="6" style="stroke:none;opacity:.5"/>` +
+      `<g class="bodybob">` +
+      `<path class="f3" d="M62 266 V176 Q62 130 108 130 Q154 130 154 176 V266 Z"/>` +
+      `<path class="f1" d="M62 266 V176 Q62 130 108 130 Q154 130 154 176 V266 Z" style="stroke:var(--ink);stroke-width:2.2"/>` +
+      `<path class="s" d="M92 130 Q108 150 124 130"/>` +
+      `<rect class="f3" x="97" y="104" width="22" height="30" rx="8"/>` +
+      `<circle class="f3" cx="108" cy="76" r="30"/>` +
+      `<path class="f2" d="M78 72 Q80 40 110 40 Q140 42 138 74 Q124 56 100 58 Q86 60 78 72 Z" style="stroke:var(--ink);stroke-width:2"/>` +
+      `<circle cx="98" cy="82" r="2.6" fill="var(--ink)"/><circle cx="120" cy="82" r="2.6" fill="var(--ink)"/>` +
+      `<path class="s" d="M99 94 Q109 102 119 94"/>` +
+      `<path class="s" d="M70 150 Q60 190 76 214" style="opacity:.6"/>` +
+      `<g class="arm">` +
+      `<path class="s" d="M146 150 Q172 150 176 108" style="stroke-width:16;stroke:var(--ink)"/>` +
+      `<path class="s" d="M146 150 Q172 150 176 108" style="stroke-width:12;stroke:var(--c1)"/>` +
+      `<g class="phone"><rect class="f3" x="164" y="44" width="44" height="72" rx="9"/>` +
+      `<rect x="169" y="52" width="34" height="54" rx="4" fill="#fff" stroke="var(--ink)" stroke-width="1.4"/>` +
+      `<g class="pop" style="--i:0"><rect class="f1" x="174" y="58" width="24" height="14" rx="5" style="stroke:none"/><path class="s" d="M178 65 H194" style="stroke:#fff;stroke-width:2"/></g>` +
+      `<g class="pop" style="--i:1"><circle class="f2" cx="186" cy="90" r="9" style="stroke:none"/><path class="s" d="M181.5 90 L185 93.5 L191 86.5" style="stroke:#fff;stroke-width:2.4"/></g>` +
+      `<circle class="f3" cx="176" cy="116" r="8" style="stroke:var(--ink)"/></g></g>` +
+      `<path class="s wave" d="M216 52 Q230 74 216 96" style="--w:0"/><path class="s wave" d="M224 40 Q246 74 224 108" style="--w:1"/>` +
+      `</g></svg>`;
+  }
+
+  window.NettoArt = { get: (k) => (ART[k] || ART.candles)(), hero, person, keys: Object.keys(ART) };
 
   // הפעלת אנימציות כשהאיור נכנס למסך
   window.NettoArt.observe = function (root) {
