@@ -41,23 +41,23 @@
       `<path class="g draw" pathLength="1" d="M38 100 L82 78 L116 56 L150 34 L184 14"/>`)
   };
 
-  // איור הגיבור (גדול, עם תיאור לקורא מסך)
+  // איור הגיבור: נרות שעולים ונושמים, וקו מגמה שנמשך שוב ושוב עם נקודה שרצה עליו
   function hero() {
-    // סדרת נרות עולה בהדרגה, עם ירידות קטנות בדרך – כמו בשוק אמיתי
     const mid = [250, 262, 238, 226, 232, 202, 186, 192, 160, 140, 148, 112];
     const up = [1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1];
+    const trend = "M44 270 C110 262 150 232 200 214 S290 186 330 156 S410 84 448 54";
     let c = "";
     mid.forEach((m, i) => {
       const x = 52 + i * 34, h = 22 + (i % 3) * 8;
-      c += `<g class="rise" style="--i:${i}"><line class="s" x1="${x}" x2="${x}" y1="${m - h - 14}" y2="${m + h + 14}"/>` +
-        `<rect class="${up[i] ? "f1" : "f3"}" x="${x - 11}" y="${m - h}" width="22" height="${h * 2}" rx="2"/></g>`;
+      c += `<g class="rise" style="--i:${i}"><g class="live" style="--d:${(i * 370) % 2600}ms"><line class="s" x1="${x}" x2="${x}" y1="${m - h - 14}" y2="${m + h + 14}"/>` +
+        `<rect class="${up[i] ? "f1" : "f3"}" x="${x - 11}" y="${m - h}" width="22" height="${h * 2}" rx="2"/></g></g>`;
     });
-    return `<svg viewBox="0 0 480 340" role="img" aria-label="איור: נרות מסחר שעולים בהדרגה לאורך זמן, עם ירידות קטנות בדרך, ומעליהם קו מגמה שנמשך לאט">` +
+    return `<svg viewBox="0 0 480 340" role="img" aria-label="איור: נרות מסחר שעולים בהדרגה לאורך זמן, וקו מגמה שנמשך לאט כלפי מעלה">` +
       `<line class="s dash" x1="24" x2="470" y1="300" y2="300"/><line class="s dash" x1="24" x2="470" y1="220" y2="220"/><line class="s dash" x1="24" x2="470" y1="140" y2="140"/><line class="s dash" x1="24" x2="470" y1="60" y2="60"/>` +
       `<path class="s" d="M24 20V312H470"/>` + c +
-      `<path class="g draw" pathLength="1" style="stroke-width:4" d="M44 270 C110 262 150 232 200 214 S290 186 330 156 S410 84 448 54"/>` +
-      `<g class="float"><circle class="f2 pop" style="--i:0" cx="448" cy="54" r="10"/></g>` +
-      `<text class="pop" style="--i:1" x="420" y="334" font-size="15" fill="currentColor" font-family="inherit">זמן</text></svg>`;
+      `<path class="g draw heroline" pathLength="1" style="stroke-width:4" d="${trend}"/>` +
+      `<g class="runner" style="offset-path:path('${trend}')"><circle class="ring" r="10"/><circle class="f2" r="8"/></g>` +
+      `</svg>`;
   }
 
   window.NettoArt = { get: (k) => (ART[k] || ART.candles)(), hero, keys: Object.keys(ART) };

@@ -1,3 +1,6 @@
+/* פתיחה תמיד מראש הדף, אלא אם הקישור מכוון במפורש למקום */
+try { history.scrollRestoration = "manual"; } catch (e) {}
+if (!location.hash || location.hash === "#") { window.scrollTo(0, 0); window.addEventListener("load", () => { if (!location.hash) window.scrollTo(0, 0); }); }
 /* נטו פיננסים – מגזין, קורא כתבות, טופס, שותפות, ניווט */
 (function () {
   const CFG = window.NETTO || {};
