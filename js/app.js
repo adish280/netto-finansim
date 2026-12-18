@@ -130,12 +130,13 @@ if (!location.hash || location.hash === "#") { window.scrollTo(0, 0); window.add
       const body = el("div", "bk-body");
       if (b.summary) body.appendChild(el("p", "bk-sum", b.summary));
       if (safeUrl(b.url)) { const a = el("a", "btn bk-btn", b.cta || "מעבר לאתר " + b.name); a.href = b.url; a.target = "_blank"; a.rel = "noopener noreferrer sponsored"; body.appendChild(a); }
+      if (b.affiliate) body.appendChild(el("p", "bk-aff", "קישור שותפים, פרטים בגילוי נאות למטה"));
       const det = el("details", "bk-more"); det.appendChild(el("summary", null, "פרטים נוספים"));
       const ul = el("ul"); b.points.forEach((p) => ul.appendChild(el("li", null, p))); det.appendChild(ul);
       if (b.note) det.appendChild(el("p", "fine", b.note));
+      if (b.affiliate) { const dp = el("p", "bk-disc"); dp.appendChild(el("strong", null, "גילוי נאות: ")); dp.appendChild(document.createTextNode("נטו פיננסים משתפת פעולה עם הגופים המופיעים כאן, ועשויה לקבל תגמול על פתיחת חשבון דרך הקישורים, ללא עלות נוספת עבורך. התוכן באתר הוא מידע כללי בלבד, ואינו ייעוץ השקעות או שיווק השקעות. ")); const ta = el("a", null, "לפרטים נוספים"); ta.href = "terms.html"; dp.appendChild(ta); dp.appendChild(document.createTextNode(".")); det.appendChild(dp); }
       body.appendChild(det); c.appendChild(body); box.appendChild(c); if (b.affiliate) affiliate = true;
     });
-    $("#disclosure").hidden = !affiliate;
   }).catch(() => {});
 
   /* ---------- טופס שיחת הכוונה ---------- */

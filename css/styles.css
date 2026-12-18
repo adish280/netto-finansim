@@ -89,22 +89,22 @@ section { padding-block: clamp(3.5rem, 9vw, 6.5rem); }
 
 /* ---------- Hero ---------- */
 .hero { padding-top: clamp(2.5rem, 7vw, 5rem); overflow: hidden; }
-.hero-grid { display: grid; gap: 2.5rem; align-items: center; }
+.hero-grid { display: grid; gap: 1.2rem; align-items: center; grid-template-areas: "t" "a" "b"; }
+.hero-text { grid-area: t; } .hero-art { grid-area: a; } .hero-actions { grid-area: b; }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .steps-inline { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 1.4rem 0 0; padding: 0; list-style: none; font-weight: 700; }
 .steps-inline li { display: flex; align-items: center; gap: .5rem; white-space: nowrap; }
 .steps-inline li + li::before { content: "←"; color: var(--c2); font-weight: 400; }
 .hero-art { width: 100%; max-width: 34rem; justify-self: center; }
-.hero .actions { margin-top: 1.4rem; }
+.hero .actions { margin-top: 0; }
 @media (max-width: 61.99rem) {
   .hero { padding-top: 1rem; }
-  .hero-grid { gap: 1rem; }
-  .hero-art { order: -1; max-width: 26rem; }
+  .hero-art { max-width: 26rem; }
   .hero h1 { font-size: clamp(1.9rem, 8.4vw, 2.5rem); line-height: 1.15; margin-bottom: .6rem; }
   .hero .lead { font-size: 1.05rem; margin-bottom: 0; }
   .hero .actions .btn { flex: 1 1 100%; justify-content: center; }
 }
-@media (min-width: 62rem) { .hero-grid { grid-template-columns: 1.15fr 1fr; gap: 4rem; } }
+@media (min-width: 62rem) { .hero-grid { grid-template-columns: 1.15fr 1fr; gap: 1.5rem 4rem; grid-template-areas: "t a" "b a"; } .hero-text { align-self: end; } .hero-actions { align-self: start; } }
 
 /* ---------- חששות ---------- */
 .fears { background: var(--bg-soft); }
@@ -360,3 +360,6 @@ html.a11y-still .hero-art .runner { opacity: 1; offset-distance: 100%; }
 .bk-more summary { cursor: pointer; font-weight: 700; color: var(--bk); min-height: 2.75rem; display: flex; align-items: center; }
 .bk-more ul { padding-inline-start: 1.2rem; margin: .4rem 0 .8rem; }
 html.a11y-dark .bk-more summary { color: #fff; } html.a11y-dark .broker { border-color: #fff; } html.a11y-contrast-hi .bk-top, html.a11y-contrast-hi .bk-btn { background: #3b1a5c; }
+
+.bk-disc { font-size: .9rem; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: .8rem; }
+.bk-aff { margin: .5rem 0 0; font-size: .85rem; color: var(--ink-soft); }
