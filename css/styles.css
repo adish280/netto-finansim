@@ -398,3 +398,7 @@ html.a11y-still .guide-art svg .arm { transform: none; }
 .avatar { width: 5.2rem; height: 5.2rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-family: "Frank Ruhl Libre", serif; font-weight: 700; font-size: 1.7rem; letter-spacing: .02em; }
 .about-cta { margin-top: 2.2rem; }
 @media (max-width: 39.99rem) { .about-cta .btn { flex: 1 1 100%; justify-content: center; } }
+
+.en-name { display: block; font-family: "Assistant", sans-serif; font-size: .9rem; font-weight: 600; color: var(--ink-soft); text-align: start; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0 0; padding: 0; }
+.chips li { border: 1px solid var(--line); border-radius: 999px; padding: .25rem .7rem; font-size: .9rem; background: var(--bg); }
