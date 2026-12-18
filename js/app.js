@@ -123,10 +123,17 @@ if (!location.hash || location.hash === "#") { window.scrollTo(0, 0); window.add
   json("data/brokers.json").then((d) => {
     const box = $("#brokers"); let affiliate = false;
     d.brokers.forEach((b) => {
-      const c = el("div", "broker"); const h = el("h3", null, b.name); if (b.verified) h.appendChild(el("span", "when", "נבדק: " + b.verified)); c.appendChild(h);
-      const ul = el("ul"); b.points.forEach((p) => ul.appendChild(el("li", null, p))); c.appendChild(ul);
-      if (safeUrl(b.url)) { const a = el("a", "btn", b.cta || "מעבר לאתר " + b.name); a.href = b.url; a.target = "_blank"; a.rel = "noopener noreferrer sponsored"; c.appendChild(a); }
-      if (b.note) c.appendChild(el("p", "fine", b.note)); box.appendChild(c); if (b.affiliate) affiliate = true;
+      const c = el("div", "broker"); if (/^#[0-9a-f]{6}$/i.test(b.color || "")) c.style.setProperty("--bk", b.color);
+      const top = el("div", "bk-top");
+      if (/^assets\/[\w.-]+$/.test(b.logo || "")) { const im = el("img", "bk-logo"); im.src = b.logo; im.alt = b.name; im.height = 36; top.appendChild(im); } else top.appendChild(el("span", "bk-word", b.name));
+      if (b.verified) top.appendChild(el("span", "when", "נבדק: " + b.verified)); c.appendChild(top);
+      const body = el("div", "bk-body");
+      if (b.summary) body.appendChild(el("p", "bk-sum", b.summary));
+      if (safeUrl(b.url)) { const a = el("a", "btn bk-btn", b.cta || "מעבר לאתר " + b.name); a.href = b.url; a.target = "_blank"; a.rel = "noopener noreferrer sponsored"; body.appendChild(a); }
+      const det = el("details", "bk-more"); det.appendChild(el("summary", null, "פרטים נוספים"));
+      const ul = el("ul"); b.points.forEach((p) => ul.appendChild(el("li", null, p))); det.appendChild(ul);
+      if (b.note) det.appendChild(el("p", "fine", b.note));
+      body.appendChild(det); c.appendChild(body); box.appendChild(c); if (b.affiliate) affiliate = true;
     });
     $("#disclosure").hidden = !affiliate;
   }).catch(() => {});

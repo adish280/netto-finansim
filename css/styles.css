@@ -224,7 +224,7 @@ dialog.reader::backdrop { background: rgba(23, 33, 28, .55); }
 /* ---------- פתיחת חשבון ---------- */
 .partner { display: grid; gap: 2.5rem; }
 @media (min-width: 62rem) { .partner { grid-template-columns: 1fr 1fr; gap: 5rem; } }
-.broker { border: 1px solid var(--ink); padding: 1.6rem; background: var(--bg); }
+.broker { --bk: #5b2d8e; border: 1px solid var(--bk); background: var(--bg); overflow: hidden; border-radius: 6px; }
 .broker + .broker { margin-top: 1rem; }
 .broker h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 .broker ul { padding-inline-start: 1.2rem; margin: 0 0 1.2rem; }
@@ -347,3 +347,16 @@ html[class*="a11y-cb-"] .err::before { content: "⚠ שגיאה: "; }
 }
 html.a11y-still :is(.art, .hero-art) svg .draw { stroke-dashoffset: 0; } html.a11y-still :is(.art, .hero-art) svg .rise { transform: none; } html.a11y-still :is(.art, .hero-art) svg .pop { opacity: 1; }
 html.a11y-still .hero-art .runner { opacity: 1; offset-distance: 100%; }
+
+/* ---------- כרטיס ברוקר ---------- */
+.bk-top { background: var(--bk); color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem 1.4rem; }
+.bk-word { font-family: "Frank Ruhl Libre", serif; font-size: 1.6rem; font-weight: 900; letter-spacing: .01em; }
+.bk-logo { display: block; height: 2.25rem; width: auto; max-width: 60%; }
+.bk-top .when { color: #e6dcf2; font-size: .85rem; }
+.bk-body { padding: 1.3rem 1.4rem 1.2rem; }
+.bk-sum { margin: 0 0 1rem; font-size: 1.05rem; }
+.bk-btn { background: var(--bk); border-color: var(--bk); color: #fff; width: 100%; justify-content: center; text-align: center; }
+.bk-more { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .8rem; }
+.bk-more summary { cursor: pointer; font-weight: 700; color: var(--bk); min-height: 2.75rem; display: flex; align-items: center; }
+.bk-more ul { padding-inline-start: 1.2rem; margin: .4rem 0 .8rem; }
+html.a11y-dark .bk-more summary { color: #fff; } html.a11y-dark .broker { border-color: #fff; } html.a11y-contrast-hi .bk-top, html.a11y-contrast-hi .bk-btn { background: #3b1a5c; }
