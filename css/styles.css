@@ -633,3 +633,12 @@ html.a11y-dark :is(.ab-erode, .ab-cards li, .ab-member, .ab-vlist li) { backgrou
   .ab-cards svg { grid-row: span 2; margin: 0; }
   .ab-cards h3 { align-self: center; }
 }
+/* מי אנחנו מקוצר */
+.ab-narrow { max-width: 42rem; }
+.ab-hero .ab-short { color: var(--ink-soft); font-size: 1.05rem; margin: 1.2rem auto 0; max-width: 38rem; }
+.ab-team h2 { text-align: center; max-width: none; }
+.ab-actions { justify-content: center; margin-top: 2rem; }
+@media (max-width: 39.99rem) { .ab-actions .btn { flex: 1 1 100%; justify-content: center; } }
+.ab-team .ab-disc { text-align: center; }
+#faq .ab-qs { margin-inline: auto; }
+#faq { background: var(--bg-soft); }
