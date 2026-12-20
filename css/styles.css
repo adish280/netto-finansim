@@ -459,3 +459,30 @@ html.a11y-dark .wa-fab { background: #ffe14d; color: #000; border-color: #000; b
 .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 html.a11y-contrast-hi .on-dark { --bg: #000; --ink: #fff; --ink-soft: #fff; --line: #fff; --accent: #ffe14d; --accent-ink: #000; --accent-soft: #000; }
 html.a11y-contrast-hi .hero.on-dark { background: #000; } html.a11y-contrast-hi .hero-canvas { display: none; }
+
+/* ---------- גיבור: רק נרות ברקע ---------- */
+.hero.on-dark { min-height: min(31rem, 74svh); display: flex; align-items: center; padding-block: clamp(2rem, 6vw, 4rem); }
+.hero.on-dark .hero-grid { width: 100%; grid-template-areas: "t" "b"; }
+@media (min-width: 62rem) { .hero.on-dark .hero-grid { grid-template-columns: minmax(0, 40rem); grid-template-areas: "t" "b"; gap: 1.5rem; } .hero.on-dark { min-height: 34rem; } }
+.hero.on-dark .hero-text, .hero.on-dark .hero-actions { align-self: auto; }
+.hero.on-dark .hero-actions { margin-top: .6rem; }
+@media (min-width: 40rem) { .hero.on-dark .hero-actions .btn { min-width: 13rem; } }
+
+/* ---------- מחשבון קומפקטי: קודם נתונים, ואז נפתח הגרף ---------- */
+.calc { padding-block: clamp(2rem, 5vw, 3.5rem); }
+.calc .wrap > .lead { margin-bottom: 0; }
+.calc-grid { grid-template-columns: 1fr !important; max-width: 40rem; gap: 1.6rem; margin-top: 1.4rem; }
+.fields { gap: .9rem; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.field input[type=number] { min-height: 2.75rem; font-size: 1.05rem; padding-inline: .6rem; }
+.field input[type=range] { height: 1.6rem; }
+.field label { font-size: .95rem; margin-bottom: .15rem; }
+#calc-go { width: 100%; margin-top: .3rem; }
+.calc-result { border-top: 1px solid #3a4a42; padding-top: 1.4rem; animation: calcIn .5s ease-out; }
+.calc-result[hidden] { display: none; }
+@keyframes calcIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .calc-result { animation: none; } }
+html.a11y-still .calc-result { animation: none; }
+.calc-result .result-head { margin-bottom: 1rem; }
+.calc-result .result-head .big strong { font-size: clamp(1.8rem, 7vw, 2.4rem); }
+.hero.on-dark > .wrap { width: min(100% - 2.5rem, var(--maxw)); }

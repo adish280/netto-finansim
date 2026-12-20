@@ -38,7 +38,6 @@
       <h1 id="h-hero">נטו פיננסים, <em>נטו בשבילך</em></h1>
       <p class="lead">מכירים את שוק ההון ונכנסים אליו בלי לפחד.</p>
     </div>
-    <div class="hero-art" id="hero-art"></div>
     <div class="actions hero-actions">
       <a class="btn" href="#guidance">שיחת הכוונה חינם</a>
       <a class="btn ghost" href="#magazine">קריאת מדריכים</a>
@@ -77,17 +76,17 @@
   <div class="wrap">
     <span class="eyebrow">ריבית דריבית</span>
     <h2 id="h-calc">ראו איך זמן עובד בשבילכם</h2>
-    <p class="lead">ריבית דריבית היא הרעיון הכי פשוט והכי חזק בחיסכון ארוך טווח: התשואה של אתמול מרוויחה תשואה בעצמה. שחקו עם המספרים וראו איך הגרף משתנה.</p>
+    <p class="lead">כמה יכול לגדול חיסכון עם הזמן? מלאו כמה נתונים ולחצו על חישוב.</p>
     <div class="calc-grid">
       <form class="fields" onsubmit="return false" aria-label="נתוני המחשבון">
-        <div class="field"><label for="calc-initial">סכום התחלתי (₪)</label><input id="calc-initial" type="number" inputmode="numeric" min="0" max="10000000" step="1000" value="20000"></div>
-        <div class="field"><label for="calc-monthly">הפקדה חודשית (₪)</label><input id="calc-monthly" type="number" inputmode="numeric" min="0" max="1000000" step="100" value="1000"></div>
+        <div class="field-row"><div class="field"><label for="calc-initial">סכום התחלתי (₪)</label><input id="calc-initial" type="number" inputmode="numeric" min="0" max="10000000" step="1000" value="20000"></div>
+        <div class="field"><label for="calc-monthly">הפקדה חודשית (₪)</label><input id="calc-monthly" type="number" inputmode="numeric" min="0" max="1000000" step="100" value="1000"></div></div>
         <div class="field"><label for="calc-rate">תשואה שנתית משוערת <output id="rate-out" for="calc-rate">6.0%</output></label><input id="calc-rate" type="range" min="0" max="12" step="0.5" value="6"></div>
         <div class="field"><label for="calc-years">מספר שנים <output id="years-out" for="calc-years">20 שנים</output></label><input id="calc-years" type="range" min="1" max="40" step="1" value="20"></div>
         <div class="field"><label for="calc-fee">דמי ניהול ועמלות בשנה <output id="fee-out" for="calc-fee">0.5%</output></label><input id="calc-fee" type="range" min="0" max="3" step="0.1" value="0.5"></div>
-        <button type="button" class="btn ghost" id="calc-replay">הפעלה חוזרת של האנימציה</button>
+        <button type="button" class="btn" id="calc-go" aria-controls="calc-result" aria-expanded="false">חשב והראה לי</button>
       </form>
-      <div>
+      <div id="calc-result" class="calc-result" hidden>
         <div class="result-head">
           <div class="big"><span>שווי בסוף התקופה (המחשה)</span><strong id="res-final">0 ₪</strong></div>
           <div><span>סך ההפקדות שלך</span><strong id="res-dep">0 ₪</strong></div>
@@ -98,6 +97,7 @@
         <p id="calc-readout" class="calc-note" aria-hidden="true">העבירו את העכבר או האצבע מעל הגרף כדי לראות שנה מסוימת.</p>
         <p id="calc-sum" class="calc-note" role="status" aria-live="polite" style="color:#f1f4ef;font-weight:600"></p>
         <p id="res-fee" class="calc-note"></p>
+        <button type="button" class="btn ghost small" id="calc-replay">הפעלה חוזרת של האנימציה</button>
         <details><summary>הצגת הנתונים כטבלה</summary>
           <div style="overflow-x:auto"><table><caption class="sr-only">צבירה לפי שנה</caption><thead><tr><th scope="col">שנה</th><th scope="col">סך הפקדות</th><th scope="col">מתשואה</th><th scope="col">שווי כולל</th></tr></thead><tbody id="calc-table"></tbody></table></div>
         </details>

@@ -103,10 +103,13 @@
   });
   $("calc-replay").addEventListener("click", () => update(true, true));
 
-  update(false, false);
-  draw(0);
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); update(true, true); } }, { threshold: .35 });
-    io.observe(svg);
-  } else update(true, true);
+  /* שלב ראשון: מזינים נתונים. הגרף נפתח רק אחרי לחיצה על "חשב". */
+  const go = $("calc-go"), box = $("calc-result");
+  update(false, false); draw(0);
+  go.addEventListener("click", () => {
+    const first = box.hidden;
+    box.hidden = false; go.setAttribute("aria-expanded", "true"); go.textContent = "חשב שוב";
+    update(true, true);
+    if (first) box.scrollIntoView({ behavior: still() ? "auto" : "smooth", block: "nearest" });
+  });
 })();
