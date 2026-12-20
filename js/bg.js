@@ -1,49 +1,70 @@
-/* רקע הגיבור: קווי שוק שנמשכים לאורך המסך. קנבס בלבד, בלי ספריות.
-   נעצר מחוץ למסך, בלשונית רקע, בהעדפת "הפחתת תנועה" ובמצב "עצירת אנימציות" (ואז מוצג פריים סטטי). */
+/* רקע הגיבור: נרות יפניים שעולים וזזים, ירוק לעלייה ואדום לירידה.
+   קנבס בלבד, בלי ספריות. נעצר מחוץ למסך, בלשונית רקע, בהעדפת "הפחתת תנועה"
+   ובמצב "עצירת אנימציות" (ואז מוצג פריים סטטי). */
 (function () {
   const host = document.querySelector(".hero");
-  if (!host || !host.getContext && !host.querySelector) return;
+  if (!host) return;
   const cv = document.createElement("canvas");
   cv.className = "hero-canvas"; cv.setAttribute("aria-hidden", "true");
   host.prepend(cv);
   const ctx = cv.getContext("2d"); if (!ctx) return;
   const root = document.documentElement;
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches || root.classList.contains("a11y-still");
-  const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) * 1.15;
+  const rnd = () => Math.random();
+  const gauss = () => (rnd() + rnd() + rnd() - 1.5) * 1.15;
+  const UP = "63,214,138", DOWN = "255,107,107";
   const LAYERS = [
-    { vol: .035, speed: 14, alpha: .10, w: 1, base: .62, fill: false },
-    { vol: .05, speed: 24, alpha: .17, w: 1.4, base: .52, fill: false },
-    { vol: .07, speed: 40, alpha: .42, w: 2.2, base: .44, fill: true },
+    { step: 11, body: 6, speed: 12, alpha: .10, vol: 1, win: 0 },
+    { step: 20, body: 12, speed: 26, alpha: .34, vol: 1, win: 0 },
   ];
-  const STEP = 14;
   let W = 0, H = 0, dpr = 1, running = false, visible = true, last = 0, raf = 0;
+
+  function Gen() { this.p = 100; this.regime = 1; this.left = 30; }
+  Gen.prototype.next = function () {
+    if (--this.left <= 0) { this.regime = this.regime > 0 ? -1 : 1; this.left = this.regime > 0 ? 22 + rnd() * 30 : 4 + rnd() * 9; }
+    const o = this.p, c = o + this.regime * .55 + gauss() * 1.6;
+    const h = Math.max(o, c) + rnd() * 1.4, l = Math.min(o, c) - rnd() * 1.4;
+    this.p = c; return { o, c, h, l };
+  };
   function init() {
     const r = host.getBoundingClientRect();
     W = Math.max(1, r.width); H = Math.max(1, r.height); dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     LAYERS.forEach((L) => {
-      L.pts = []; L.off = 0; let y = L.base;
-      const n = Math.ceil(W / STEP) + 4;
-      for (let i = 0; i < n; i++) { y += (L.base - y) * .03 + gauss() * L.vol * .5 + .0012; L.pts.push(y); }
+      L.gen = new Gen(); L.off = 0; L.c = [];
+      const n = Math.ceil(W / L.step) + 3;
+      for (let i = 0; i < n; i++) L.c.push(L.gen.next());
+      L.lo = Math.min(...L.c.map((k) => k.l)); L.hi = Math.max(...L.c.map((k) => k.h));
     });
+  }
+  function scaleOf(L) {
+    let lo = Infinity, hi = -Infinity;
+    L.c.forEach((k) => { if (k.l < lo) lo = k.l; if (k.h > hi) hi = k.h; });
+    L.lo += (lo - L.lo) * .06; L.hi += (hi - L.hi) * .06;
   }
   function draw() {
     ctx.clearRect(0, 0, W, H);
     ctx.strokeStyle = "rgba(143,213,172,.06)"; ctx.lineWidth = 1;
     for (let i = 1; i < 5; i++) { const y = Math.round(H * i / 5) + .5; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-    LAYERS.forEach((L) => {
-      const p = L.pts;
-      ctx.beginPath();
-      p.forEach((v, i) => { const x = i * STEP - L.off, y = v * H; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
-      ctx.lineJoin = "round"; ctx.lineWidth = L.w; ctx.strokeStyle = `rgba(143,213,172,${L.alpha})`; ctx.stroke();
-      if (L.fill) {
-        ctx.lineTo((p.length - 1) * STEP - L.off, H); ctx.lineTo(-L.off, H); ctx.closePath();
-        const g = ctx.createLinearGradient(0, H * .3, 0, H); g.addColorStop(0, "rgba(143,213,172,.16)"); g.addColorStop(1, "rgba(143,213,172,0)");
-        ctx.fillStyle = g; ctx.fill();
-        const i = p.length - 3, x = i * STEP - L.off, y = p[i] * H;
-        ctx.beginPath(); ctx.arc(x, y, 3.2, 0, 6.3); ctx.fillStyle = "#e6c15a"; ctx.fill();
-        ctx.beginPath(); ctx.arc(x, y, 8, 0, 6.3); ctx.strokeStyle = "rgba(230,193,90,.35)"; ctx.lineWidth = 1.5; ctx.stroke();
+    LAYERS.forEach((L, li) => {
+      const top = H * (li ? .16 : .1), bot = H * (li ? .9 : .94), span = Math.max(1, L.hi - L.lo);
+      const Y = (v) => bot - ((v - L.lo) / span) * (bot - top);
+      const prog = Math.min(1, L.off / L.step), n = L.c.length;
+      for (let i = 0; i < n; i++) {
+        let k = L.c[i];
+        if (i === n - 1) { const c = k.o + (k.c - k.o) * prog; k = { o: k.o, c, h: Math.max(k.o, c) + (k.h - Math.max(k.o, k.c)) * prog, l: Math.min(k.o, c) - (Math.min(k.o, k.c) - k.l) * prog }; }
+        const x = i * L.step - L.off + L.step / 2, up = k.c >= k.o, col = up ? UP : DOWN;
+        ctx.strokeStyle = `rgba(${col},${L.alpha})`; ctx.fillStyle = `rgba(${col},${L.alpha})`; ctx.lineWidth = li ? 2 : 1;
+        ctx.beginPath(); ctx.moveTo(x, Y(k.h)); ctx.lineTo(x, Y(k.l)); ctx.stroke();
+        const y1 = Y(Math.max(k.o, k.c)), y2 = Y(Math.min(k.o, k.c));
+        ctx.fillRect(x - L.body / 2, y1, L.body, Math.max(2, y2 - y1));
+      }
+      if (li) {
+        const k = L.c[n - 1], c = k.o + (k.c - k.o) * prog, y = Y(c), x = (n - 1) * L.step - L.off + L.step / 2;
+        ctx.setLineDash([4, 6]); ctx.strokeStyle = "rgba(230,193,90,.38)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(x, y); ctx.stroke(); ctx.setLineDash([]);
+        ctx.beginPath(); ctx.arc(x, y, 3.5, 0, 6.3); ctx.fillStyle = "#e6c15a"; ctx.fill();
+        ctx.beginPath(); ctx.arc(x, y, 9, 0, 6.3); ctx.strokeStyle = "rgba(230,193,90,.35)"; ctx.lineWidth = 1.5; ctx.stroke();
       }
     });
   }
@@ -54,7 +75,8 @@
     const dt = Math.min((t - last) / 1000, .1); last = t;
     LAYERS.forEach((L) => {
       L.off += L.speed * dt;
-      while (L.off >= STEP) { L.off -= STEP; L.pts.shift(); const y = L.pts[L.pts.length - 1]; L.pts.push(Math.min(.85, Math.max(.12, y + (L.base - y) * .03 + gauss() * L.vol * .5 + .0012))); }
+      while (L.off >= L.step) { L.off -= L.step; L.c.shift(); L.c.push(L.gen.next()); }
+      scaleOf(L);
     });
     draw();
   }
