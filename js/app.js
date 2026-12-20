@@ -27,7 +27,7 @@ document.addEventListener("click", (e) => {
   const fmtDate = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString("he-IL", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return d; } };
   const safeUrl = (u) => /^https:\/\//i.test(u || "");
   const json = (p) => fetch(p, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(p + " " + r.status); return r.json(); });
-  let all = [], shownCount = 0, activeTag = "הכל", opener = null;
+  let all = [], activeTag = "הכל", opener = null;
 
   document.documentElement.classList.remove("no-js");
 
@@ -55,31 +55,46 @@ document.addEventListener("click", (e) => {
   function titleBtn(a, level) {
     const h = el(level); const b = el("button", null, a.title); b.type = "button"; b.addEventListener("click", () => openArticle(a.slug, b)); h.appendChild(b); return h;
   }
+  const norm = (s) => String(s || "").toLowerCase().replace(/[\u0591-\u05C7"'״׳\-–]/g, "").replace(/\s+/g, " ").trim();
+  let query = "";
+  function fitList() {
+    const box = $("#mag-list"); if (!box) return;
+    const items = box.querySelectorAll(".row");
+    if (items.length <= 3) { box.style.maxHeight = ""; box.classList.remove("scrolls"); return; }
+    const third = items[2];
+    box.style.maxHeight = (third.offsetTop + third.offsetHeight + 2) + "px";
+    box.classList.add("scrolls");
+  }
   function renderMag() {
-    const list = activeTag === "הכל" ? all : all.filter((a) => a.tag === activeTag);
-    const feat = $("#mag-feature"), grid = $("#mag-grid"), more = $("#mag-more");
-    feat.replaceChildren(); grid.replaceChildren();
-    if (!list.length) { feat.appendChild(el("p", "empty", "אין עדיין כתבות בנושא הזה.")); more.hidden = true; return; }
-    const f = list[0];
-    feat.className = "feature"; feat.appendChild(artBox(f.art));
-    const t = el("div"); t.appendChild(metaRow(f)); t.appendChild(titleBtn(f, "h3")); t.appendChild(el("p", "lead", f.excerpt));
-    const rd = el("button", "btn ghost small", "לקריאת הכתבה"); rd.type = "button"; rd.addEventListener("click", () => openArticle(f.slug, rd)); t.appendChild(rd);
-    feat.appendChild(t);
-    const rest = list.slice(1), n = Math.max(shownCount, CFG.pageSize || 6);
-    rest.slice(0, n).forEach((a) => {
-      const p = el("article", "post"); p.appendChild(artBox(a.art)); p.appendChild(metaRow(a)); p.appendChild(titleBtn(a, "h3")); p.appendChild(el("p", null, a.excerpt)); grid.appendChild(p);
+    const q = norm(query);
+    const list = all.filter((a) => (activeTag === "הכל" || a.tag === activeTag) &&
+      (!q || q.split(" ").every((w) => norm(a.title + " " + a.excerpt + " " + a.tag).includes(w))));
+    const box = $("#mag-list"), count = $("#mag-count");
+    box.replaceChildren(); box.scrollTop = 0;
+    if (!list.length) {
+      box.appendChild(el("p", "empty", q ? "לא מצאנו כתבות שמתאימות לחיפוש. נסו מילה אחרת." : "אין עדיין כתבות בנושא הזה."));
+      count.textContent = ""; fitList(); return;
+    }
+    list.forEach((a) => {
+      const p = el("article", "row");
+      const th = artBox(a.art); th.classList.add("thumb"); p.appendChild(th);
+      const t = el("div", "row-text"); t.appendChild(metaRow(a)); t.appendChild(titleBtn(a, "h3")); t.appendChild(el("p", null, a.excerpt));
+      p.appendChild(t); box.appendChild(p);
     });
-    shownCount = n; more.hidden = rest.length <= n;
+    count.textContent = list.length > 3 ? list.length + " כתבות · גללו ברשימה לעוד" : list.length === 1 ? "כתבה אחת" : list.length + " כתבות";
     NettoArt.observe(document);
+    requestAnimationFrame(fitList);
   }
   function renderChips() {
     const tags = ["הכל"].concat([...new Set(all.map((a) => a.tag))]), box = $("#mag-chips"); box.replaceChildren();
     tags.forEach((t) => {
       const c = el("button", "chip", t); c.type = "button"; c.setAttribute("aria-pressed", t === activeTag);
-      c.addEventListener("click", () => { activeTag = t; shownCount = 0; renderChips(); renderMag(); }); box.appendChild(c);
+      c.addEventListener("click", () => { activeTag = t; renderChips(); renderMag(); }); box.appendChild(c);
     });
   }
-  $("#mag-more button").addEventListener("click", () => { shownCount += CFG.pageSize || 6; renderMag(); });
+  let qTimer;
+  $("#mag-q").addEventListener("input", (e) => { clearTimeout(qTimer); qTimer = setTimeout(() => { query = e.target.value; renderMag(); }, 150); });
+  window.addEventListener("resize", () => requestAnimationFrame(fitList));
 
   /* ---------- קורא כתבות ---------- */
   const dlg = $("#reader"), body = $("#reader-body");
@@ -136,7 +151,7 @@ document.addEventListener("click", (e) => {
   json("data/index.json").then((d) => {
     all = d.articles; renderChips(); renderMag();
     const m = location.hash.match(/^#\/a\/(.+)$/); if (m) openArticle(decodeURIComponent(m[1]));
-  }).catch(() => { $("#mag-feature").appendChild(el("p", "empty", "המגזין נטען משרת האתר. אם אתם רואים הודעה זו בעת בדיקה מקומית, הריצו שרת מקומי (ראו README).")); });
+  }).catch(() => { $("#mag-list").appendChild(el("p", "empty", "המגזין נטען משרת האתר. אם אתם רואים הודעה זו בעת בדיקה מקומית, הריצו שרת מקומי (ראו README).")); });
 
   /* ---------- שותפות / ברוקרים ---------- */
   json("data/brokers.json").then((d) => {

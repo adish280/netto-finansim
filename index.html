@@ -66,9 +66,15 @@
         <p class="lead" style="margin:.6rem 0 0">מדריכי יסוד, וכתבות חדשות על מה שקורה בשוק, מדי יום, בשפה פשוטה ועם מקורות.</p></div>
       <div class="chips" id="mag-chips" role="group" aria-label="סינון לפי נושא"></div>
     </div>
-    <div id="mag-feature"></div>
-    <div class="grid" id="mag-grid"></div>
-    <div class="more" id="mag-more" hidden><button type="button" class="btn ghost">עוד כתבות</button></div>
+    <div class="mag-tools">
+      <div class="mag-search">
+        <label for="mag-q" class="sr-only">חיפוש כתבות</label>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="mag-q" type="search" placeholder="חיפוש כתבה, למשל: ריבית, זהב, יפן" autocomplete="off" enterkeyhint="search">
+      </div>
+      <p class="mag-count" id="mag-count" aria-live="polite"></p>
+    </div>
+    <div class="mag-list" id="mag-list" tabindex="0" role="region" aria-label="רשימת הכתבות, ניתן לגלול"></div>
   </div>
 </section>
 
