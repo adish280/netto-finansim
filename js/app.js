@@ -70,6 +70,7 @@ document.addEventListener("click", (e) => {
     const list = all.filter((a) => (activeTag === "הכל" || a.tag === activeTag) &&
       (!q || q.split(" ").every((w) => norm(a.title + " " + a.excerpt + " " + a.tag).includes(w))));
     const box = $("#mag-list"), count = $("#mag-count");
+    if (!box || !count) return;
     box.replaceChildren(); box.scrollTop = 0;
     if (!list.length) {
       box.appendChild(el("p", "empty", q ? "לא מצאנו כתבות שמתאימות לחיפוש. נסו מילה אחרת." : "אין עדיין כתבות בנושא הזה."));
@@ -93,7 +94,8 @@ document.addEventListener("click", (e) => {
     });
   }
   let qTimer;
-  $("#mag-q").addEventListener("input", (e) => { clearTimeout(qTimer); qTimer = setTimeout(() => { query = e.target.value; renderMag(); }, 150); });
+  const qInput = $("#mag-q");
+  if (qInput) qInput.addEventListener("input", (e) => { clearTimeout(qTimer); qTimer = setTimeout(() => { query = e.target.value; renderMag(); }, 150); });
   window.addEventListener("resize", () => requestAnimationFrame(fitList));
 
   /* ---------- קורא כתבות ---------- */
