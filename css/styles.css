@@ -449,3 +449,13 @@ html.a11y-dark .a11y-fab { background: #ffe14d; color: #000; border-color: #000;
 .wa-fab:hover { background: #07513c; }
 .wa-fab:focus-visible { outline: 4px solid #ffbf00; outline-offset: 3px; }
 html.a11y-dark .wa-fab { background: #ffe14d; color: #000; border-color: #000; box-shadow: 0 0 0 2px #ffe14d; }
+
+/* ---------- ערכת נושא כהה: כותרת עליונה וגיבור ---------- */
+.on-dark { --bg: #0c2018; --ink: #eef5f0; --ink-soft: #b9cbbf; --line: #28463a; --accent: #8fd5ac; --accent-ink: #0c2018; --accent-soft: #16352a; --c1: #7ccf9f; --c2: #e6c15a; --c3: #3a5a4a; --focus: #ffd54a; color: var(--ink); }
+.on-dark .btn:hover { background: #b3e6c8; border-color: #b3e6c8; }
+.on-dark .btn.ghost:hover { background: var(--accent-soft); }
+.site-header.on-dark { background: var(--bg); border-bottom-color: var(--line); }
+.hero.on-dark { position: relative; isolation: isolate; background: radial-gradient(120% 90% at 85% 0%, #1b4a37 0%, #0f281d 50%, #091710 100%); padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+html.a11y-contrast-hi .on-dark { --bg: #000; --ink: #fff; --ink-soft: #fff; --line: #fff; --accent: #ffe14d; --accent-ink: #000; --accent-soft: #000; }
+html.a11y-contrast-hi .hero.on-dark { background: #000; } html.a11y-contrast-hi .hero-canvas { display: none; }
