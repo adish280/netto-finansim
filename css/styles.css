@@ -531,3 +531,25 @@ html.a11y-contrast-hi .mag-list.scrolls { -webkit-mask-image: none; mask-image: 
 .mag-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
 .mag-search input:focus, .mag-search input:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47,93,74,.35); }
 html.a11y-contrast-hi .mag-search input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- Hero: טקסט במרכז + כפתור לבן עם "חינם" מונפש ---------- */
+.hero.on-dark .hero-grid { grid-template-columns: 1fr; grid-template-areas: "t" "b"; justify-items: center; text-align: center; }
+.hero.on-dark .hero-text { align-self: auto; }
+.hero.on-dark .hero-text .lead { margin-inline: auto; }
+.hero.on-dark .hero-actions { justify-content: center; align-self: auto; }
+.hero.on-dark .btn.btn-free { background: #fff; color: #0c2018; border-color: #fff; box-shadow: 0 6px 22px rgba(0,0,0,.25); }
+.hero.on-dark .btn.btn-free:hover { background: #f0f7f2; border-color: #f0f7f2; }
+.btn-free .free {
+  margin-inline-start: .35em; font-weight: 800; position: relative; display: inline-block;
+  background: linear-gradient(100deg, #1f7a4f 0%, #1f7a4f 40%, #57c98c 50%, #1f7a4f 60%, #1f7a4f 100%);
+  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: freeShine 2.8s ease-in-out infinite, freePop 2.8s ease-in-out infinite;
+}
+.btn-free .free::after { content: ""; position: absolute; inset-inline: 0; bottom: -.12em; height: .14em; border-radius: 2px; background: #3fb37a; transform-origin: right; animation: freeLine 2.8s ease-in-out infinite; }
+@keyframes freeShine { 0% { background-position: 100% 0; } 60%, 100% { background-position: 0 0; } }
+@keyframes freePop { 0%, 55%, 100% { transform: scale(1); } 65% { transform: scale(1.12); } 75% { transform: scale(1); } }
+@keyframes freeLine { 0% { transform: scaleX(0); } 40%, 85% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .btn-free .free, .btn-free .free::after { animation: none; } .btn-free .free::after { transform: none; } }
+html.a11y-still .btn-free .free, html.a11y-still .btn-free .free::after { animation: none; }
+html.a11y-still .btn-free .free::after { transform: none; }
+html.a11y-contrast-hi .btn-free .free, html.a11y-dark .btn-free .free { background: none; color: inherit; }
